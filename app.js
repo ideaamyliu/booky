@@ -1,0 +1,39 @@
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const stages=[
+{title:"消失的書籍標籤",icon:"🔎",category:"主題分析",mission:"書籍的主題標籤全都不見了！閱讀內容摘要，找出最能代表書籍核心內容的主題。",badge:"主題探索家",questions:[
+{q:"一本書主要介紹臺灣蝴蝶的種類、外型與生活習性，最適合的主題詞是？",a:["臺灣—旅遊","蝴蝶—臺灣","昆蟲—飼養","自然—散文"],c:1,h:"想想看，這本書最主要研究的對象是什麼？",e:"主題詞應能精確表達資料的核心內容；這本書主要談的是臺灣的蝴蝶。"},
+{q:"下列哪一項最符合「主題分析」的目的？",a:["計算一本書有幾頁","找出資料的核心內容與主題概念","決定書籍的裝訂方式","記錄借閱次數"],c:1,h:"這個工作關心的是「書在談什麼」。",e:"主題分析是分析文獻內容，辨識其主要概念，再以適當詞彙表達。"},
+{q:"一本書同時提到咖啡歷史、咖啡豆產地與沖煮技巧，選擇主題詞時應優先考量？",a:["只選書名中的第一個詞","選擇最能代表全書主要內容的概念","選擇作者最喜歡的詞","隨機選擇"],c:1,h:"主題詞要能代表整本書，而不是只看單一段落。",e:"主題分析需掌握資料整體內容，選出具有代表性的核心概念。"}]},
+{title:"失蹤的書籍身分證",icon:"🗂️",category:"編目與書目資料",mission:"每一本書都需要清楚的身分資料。請幫忙辨認書目紀錄中的欄位，修復藏書的身分證。",badge:"資料修復師",questions:[
+{q:"書目資料中的 ISBN 主要用來識別什麼？",a:["出版社地址","書籍的國際標準書號","作者出生年份","圖書館樓層"],c:1,h:"它是一組用來識別出版品的編號。",e:"ISBN 是國際標準書號，用於識別特定出版品版本。"},
+{q:"「小王子／聖修伯里著」中的「聖修伯里」屬於哪一項書目資料？",a:["題名","出版者","著者","出版年"],c:2,h:"著者就是創作或負責作品內容的人。",e:"著者欄記錄對作品內容負責的個人或團體。"},
+{q:"書目資料中的出版者，通常是指？",a:["負責出版該書的機構","借閱這本書的人","撰寫書評的人","圖書館管理員"],c:0,h:"想想看，誰負責把書出版發行？",e:"出版者是負責出版、發行該出版品的個人或機構。"}]},
+{title:"神祕的分類密碼",icon:"🔢",category:"圖書分類",mission:"書籍需要依照主題分門別類，才能方便讀者尋找。運用分類概念，替藏書找到合適的家。",badge:"分類解碼師",questions:[
+{q:"圖書分類最主要的目的為何？",a:["讓書架看起來五顏六色","依照知識內容組織圖書，方便查找","決定書籍價格","區分新書與舊書"],c:1,h:"分類是為了讓內容相近的書可以被組織在一起。",e:"圖書分類依據知識主題建立系統，協助館藏組織與讀者查找。"},
+{q:"一本介紹植物栽培與園藝技巧的書，分類時最應依據什麼？",a:["封面顏色","書本厚度","書籍主要內容與主題","書籍購買日期"],c:2,h:"分類依據是內容，不是外觀。",e:"分類主要根據文獻的知識內容與主題，而非物理外觀。"},
+{q:"杜威十進分類法（DDC）使用哪一種主要符號系統？",a:["英文字母","阿拉伯數字","羅馬數字","顏色代碼"],c:1,h:"想想看它的名稱裡有「十進」。",e:"DDC 以阿拉伯數字為基礎，將知識分為十個主要類目。"}]},
+{title:"混亂的書架",icon:"📚",category:"圖書排架",mission:"最後一個房間的書籍全被打亂了！依照索書號的順序，將它們放回正確位置。",badge:"書架整理師",questions:[
+{q:"圖書館常見的排架方式，主要依據什麼排列？",a:["書籍封面顏色","索書號","書本厚度","借閱者姓名"],c:1,h:"它是圖書館用來標示書籍位置的號碼。",e:"索書號包含分類號及其他識別資訊，是圖書排架的重要依據。"},
+{q:"同一排架位上，分類號 510、520、530 通常應如何排列？",a:["530、510、520","520、530、510","510、520、530","任意排列"],c:2,h:"數字由小到大排列。",e:"在一般數字順序下，510 小於 520，小於 530。"},
+{q:"為什麼圖書館需要維持正確的排架順序？",a:["讓書籍比較不容易被翻閱","方便讀者依索書號找到資料","讓館員不用編目","只為了美觀"],c:1,h:"排架的核心價值是讓讀者能找到書。",e:"正確排架讓館藏位置與目錄資訊相互對應，提升查找與取用效率。"}]}
+];
+const badgeList=[{icon:"🔎",name:"主題探索家",desc:"完成主題分析任務"},{icon:"🗂️",name:"資料修復師",desc:"完成編目任務"},{icon:"🔢",name:"分類解碼師",desc:"完成分類任務"},{icon:"📚",name:"書架整理師",desc:"完成排架任務"},{icon:"🌟",name:"圖書館大冒險家",desc:"完成全部四個關卡"}];
+const fresh=()=>({completed:[],score:0,badges:[],best:{},answers:{}});
+let save;try{save=JSON.parse(localStorage.getItem("libraryMysterySave"))||fresh()}catch{save=fresh()}
+let current=0,qi=0,selected=null,locked=false,earned=0,correct=0,points=0,sound=false;
+function persist(){localStorage.setItem("libraryMysterySave",JSON.stringify(save))}
+function view(id){$$('.view').forEach(v=>v.classList.toggle('active',v.id===id));$$('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='map')renderMap();if(id==='achievements')renderAchievements()}
+$$('[data-view]').forEach(b=>b.addEventListener('click',()=>view(b.dataset.view)));
+$('#startBtn').onclick=()=>{view('story')};
+function renderMap(){let done=save.completed.length;$('#mapProgress').textContent=`${done} / 4` ;$('#mapBar').style.width=done*25+'%';$('#mapGrid').innerHTML=stages.map((s,i)=>{let complete=save.completed.includes(i),open=i===0||save.completed.includes(i-1);return `<article class="map-card ${complete?'done':''} ${!open?'locked':''}"><span class="map-num">CHAPTER 0${i+1} ${complete?'✓':''}</span><div class="map-emoji">${open?s.icon:'🔒'}</div><h3>${s.title}</h3><p>${s.category}｜${s.mission}</p><button data-stage="${i}" ${!open?'disabled':''}>${complete?'再次挑戰':open?'進入任務 →':'尚未解鎖'}</button></article>`}).join('');$$('[data-stage]').forEach(b=>b.onclick=()=>startStage(+b.dataset.stage))}
+function startStage(i){current=i;qi=0;correct=0;points=0;locked=false;view('game');loadQuestion()}
+function loadQuestion(){let s=stages[current],q=s.questions[qi];selected=null;locked=false;$('#gameStage').textContent=`CHAPTER 0${current+1}`;$('#gameCount').textContent=`${qi+1} / 3`;$('#gameBar').style.width=((qi)/3*100)+'%';$('#stageIcon').textContent=s.icon;$('#stageCategory').textContent=s.category;$('#stageTitle').textContent=s.title;$('#missionText').textContent=s.mission;$('#questionType').textContent=`知識挑戰 ${qi+1}`;$('#questionScore').textContent='答對可得 10 分';$('#questionText').textContent=q.q;$('#answerArea').innerHTML=`<div class="options">${q.a.map((a,i)=>`<button class="option" data-answer="${i}"><b>${String.fromCharCode(65+i)}.</b> ${a}</button>`).join('')}</div>`;$$('[data-answer]').forEach(b=>b.onclick=()=>{if(locked)return;selected=+b.dataset.answer;$$('[data-answer]').forEach(x=>x.classList.toggle('selected',x===b))});$('#feedback').className='feedback';$('#feedback').textContent='';$('#checkBtn').textContent='確認答案 →';$('#checkBtn').disabled=false;$('#buddyLine').textContent='Booky：仔細閱讀題目，找找看線索藏在哪裡！';$('#hintBtn').disabled=false}
+$('#hintBtn').onclick=()=>{let q=stages[current].questions[qi];$('#feedback').className='feedback show';$('#feedback').textContent='💡 Booky 提示：'+q.h;$('#buddyLine').textContent='Booky：先不要急，提示可以幫你縮小範圍！'};
+$('#checkBtn').onclick=()=>{if(locked){nextQuestion();return}if(selected===null){$('#feedback').className='feedback show bad';$('#feedback').textContent='先選擇一個答案，再按確認喔！';return}let q=stages[current].questions[qi],ok=selected===q.c;locked=true;if(ok){correct++;points+=10;$('#feedback').className='feedback show good';$('#feedback').textContent='✦ 答對了！'+q.e;$('#buddyLine').textContent='Booky：太棒了！你找到正確線索了！'}else{$('#feedback').className='feedback show bad';$('#feedback').textContent='再接再厲！正確答案是「'+q.a[q.c]+'」。'+q.e;$('#buddyLine').textContent='Booky：沒關係，錯誤也是學習的一部分！'}$$('[data-answer]').forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add('correct');if(i===selected&&!ok)b.classList.add('wrong')});$('#checkBtn').textContent=qi===2?'完成本關 →':'下一題 →';$('#hintBtn').disabled=true};
+function nextQuestion(){if(qi<2){qi++;loadQuestion()}else finishStage()}
+function finishStage(){let first=!save.completed.includes(current);if(first){save.completed.push(current);save.score+=points;save.badges.push(current);if(save.completed.length===4&&!save.badges.includes(4))save.badges.push(4)}else{save.score+=points}save.best[current]=Math.max(save.best[current]||0,points);persist();$('#resultIcon').textContent=correct===3?'🏅':'🌱';$('#resultTitle').textContent=correct===3?'完美通關！':'任務完成！';$('#resultText').textContent=correct===3?'三題全部答對！你已經成為圖書館小專家。':'你完成了本次挑戰，繼續累積知識，下次會更熟練！';$('#resultScore').textContent=points;$('#resultCorrect').textContent=correct+'/3';$('#resultTotal').textContent=save.score;$('#earnedBadge').textContent=first?'✦ 獲得徽章：'+stages[current].badge:'再次挑戰完成！';$('#nextBtn').textContent=current===3?'查看成就收藏 →':'前往下一關 →';$('#nextBtn').onclick=()=>{if(current===3)view('achievements');else{view('map');startStage(current+1)}};view('result')}
+function renderAchievements(){let count=save.badges.length;$('#badgeCount').textContent=`${count} / 5 枚徽章` ;$('#badgeBar').style.width=count/5*100+'%';$('#totalScore').textContent=save.score+' 分';$('#badgeGrid').innerHTML=badgeList.map((b,i)=>`<div class="badge-item ${save.badges.includes(i)?'':'missing'}"><span>${b.icon}</span><b>${b.name}</b><small>${save.badges.includes(i)?'已獲得':b.desc}</small></div>`).join('');$('#recordText').textContent=save.completed.length?`已完成 ${save.completed.length} 個關卡，累積獲得 ${save.score} 分。${save.completed.length===4?'恭喜你找回所有失落藏書！':''}`:'你還沒有完成任何關卡，快開始第一場冒險吧！'}
+$('#resetBtn').onclick=()=>{if(confirm('確定要重設所有關卡、分數與徽章嗎？此操作無法復原。')){save=fresh();persist();renderAchievements();renderMap()}}
+$('#modalClose').onclick=()=>$('#modal').classList.remove('open');
+$('#soundBtn').onclick=()=>{sound=!sound;$('#soundBtn').innerHTML=`♫ <span>音效${sound?'開':'關'}</span>`;if(sound)$('#buddyLine').textContent='Booky：目前版本以互動文字為主，音效功能尚未加入喔！'};
+renderMap();renderAchievements();
